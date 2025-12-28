@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../notices/notice_screen.dart';
+import '../../screens/notice_board_screen.dart';
 import '../events/events_screen.dart';
 import '../attendance/attendance_screen.dart';
 import '../profile/profile_screen.dart';
@@ -15,7 +15,7 @@ class _StudentHomeScreenState extends State<StudentHomeScreen> {
   int _currentIndex = 0;
 
   final List<Widget> _screens = const [
-    NoticeScreen(),
+    NoticeBoardScreen(),
     EventsScreen(),
     AttendanceScreen(),
     ProfileScreen(),
