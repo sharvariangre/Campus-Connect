@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-class LoginScreen extends StatelessWidget {
-  const LoginScreen({super.key});
+class NoticeScreen extends StatelessWidget {
+  const NoticeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(body: Center(child: Text("Notice Screen")));
+    return const Scaffold(body: Center(child: Text("Notices")));
   }
 }

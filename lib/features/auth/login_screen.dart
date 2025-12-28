@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../../core/theme/app_colors.dart';
+import '../student/student_home_screen.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -71,9 +72,12 @@ class _LoginScreenState extends State<LoginScreen> {
             // Login Button
             ElevatedButton(
               onPressed: () {
-                debugPrint("Role: ${isStudent ? "Student" : "Faculty"}");
-                debugPrint("Email: ${emailController.text}");
-                debugPrint("Password: ${passwordController.text}");
+                Navigator.pushReplacement(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const StudentHomeScreen(),
+                  ),
+                );
               },
               child: const Text("Login"),
             ),
