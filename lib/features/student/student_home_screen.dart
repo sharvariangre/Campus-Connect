@@ -3,6 +3,7 @@ import '../../screens/notice_board_screen.dart';
 import '../events/events_screen.dart';
 import '../attendance/attendance_screen.dart';
 import '../profile/profile_screen.dart';
+import '../groups/group_list_screen.dart';
 
 class StudentHomeScreen extends StatefulWidget {
   const StudentHomeScreen({super.key});
@@ -16,6 +17,7 @@ class _StudentHomeScreenState extends State<StudentHomeScreen> {
 
   final List<Widget> _screens = const [
     NoticeBoardScreen(),
+    GroupListScreen(),
     EventsScreen(),
     AttendanceScreen(),
     ProfileScreen(),
@@ -36,6 +38,7 @@ class _StudentHomeScreenState extends State<StudentHomeScreen> {
             icon: Icon(Icons.notifications),
             label: "Notices",
           ),
+          BottomNavigationBarItem(icon: Icon(Icons.groups), label: "Groups"),
           BottomNavigationBarItem(icon: Icon(Icons.event), label: "Events"),
           BottomNavigationBarItem(
             icon: Icon(Icons.bar_chart),
