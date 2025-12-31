@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../schedule/schedule_screen.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
@@ -56,6 +57,15 @@ class ProfileScreen extends StatelessWidget {
               subtitle: const Text("Computer Science"),
             ),
 
+            ElevatedButton(
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const ScheduleScreen()),
+                );
+              },
+              child: const Text("Open Schedule (Temp)"),
+            ),
             const Spacer(),
 
             // Logout Button
