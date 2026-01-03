@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/schedule_model.dart';
+import '../../core/constants/app_spacing.dart';
+import '../../core/theme/app_text_styles.dart';
 
 class ScheduleCard extends StatelessWidget {
   final ScheduleItem item;
@@ -8,24 +10,23 @@ class ScheduleCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              item.subject,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
-            ),
-            const SizedBox(height: 6),
-            Text(item.time),
-            const SizedBox(height: 4),
-            Text('Faculty: ${item.faculty}'),
-            Text('Room: ${item.room}'),
-          ],
-        ),
+    return Container(
+      margin: const EdgeInsets.only(bottom: AppSpacing.md),
+      padding: const EdgeInsets.all(AppSpacing.md),
+      decoration: BoxDecoration(
+        color: Theme.of(context).cardColor,
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(item.subject, style: AppTextStyles.subHeading),
+          const SizedBox(height: AppSpacing.sm),
+          Text(item.time, style: AppTextStyles.body),
+          const SizedBox(height: AppSpacing.xs),
+          Text('Faculty: ${item.faculty}', style: AppTextStyles.caption),
+          Text('Room: ${item.room}', style: AppTextStyles.caption),
+        ],
       ),
     );
   }

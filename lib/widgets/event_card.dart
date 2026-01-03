@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/event_model.dart';
+import '../../core/constants/app_spacing.dart';
+import '../../core/theme/app_text_styles.dart';
 
 class EventCard extends StatelessWidget {
   final Event event;
@@ -8,59 +10,66 @@ class EventCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      elevation: 2,
-      margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+    return Container(
+      margin: const EdgeInsets.only(bottom: AppSpacing.lg),
+      decoration: BoxDecoration(
+        color: Theme.of(context).cardColor,
+        borderRadius: BorderRadius.circular(12),
+      ),
       clipBehavior: Clip.antiAlias,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          // Image
           Image.network(
             event.imageUrl,
             height: 160,
             width: double.infinity,
             fit: BoxFit.cover,
           ),
+
+          // Content
           Padding(
-            padding: const EdgeInsets.all(14),
+            padding: const EdgeInsets.all(AppSpacing.md),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  event.title,
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 6),
+                Text(event.title, style: AppTextStyles.subHeading),
+                const SizedBox(height: AppSpacing.sm),
                 Text(
                   event.description,
+                  style: AppTextStyles.body,
                   maxLines: 3,
                   overflow: TextOverflow.ellipsis,
                 ),
-                const SizedBox(height: 10),
+                const SizedBox(height: AppSpacing.sm),
+
+                // Date & Time
                 Row(
                   children: [
                     const Icon(Icons.calendar_today, size: 14),
-                    const SizedBox(width: 6),
-                    Text(event.date),
-                    const SizedBox(width: 12),
+                    const SizedBox(width: AppSpacing.xs),
+                    Text(event.date, style: AppTextStyles.caption),
+                    const SizedBox(width: AppSpacing.md),
                     const Icon(Icons.access_time, size: 14),
-                    const SizedBox(width: 6),
-                    Text(event.time),
+                    const SizedBox(width: AppSpacing.xs),
+                    Text(event.time, style: AppTextStyles.caption),
                   ],
                 ),
-                const SizedBox(height: 6),
+
+                const SizedBox(height: AppSpacing.xs),
+
+                // Venue
                 Row(
                   children: [
                     const Icon(Icons.location_on, size: 14),
-                    const SizedBox(width: 6),
-                    Text(event.venue),
+                    const SizedBox(width: AppSpacing.xs),
+                    Text(event.venue, style: AppTextStyles.caption),
                   ],
                 ),
-                const SizedBox(height: 12),
+
+                const SizedBox(height: AppSpacing.md),
+
                 Align(
                   alignment: Alignment.centerRight,
                   child: ElevatedButton(
