@@ -1,60 +1,70 @@
 import 'package:flutter/material.dart';
 import '../schedule/schedule_screen.dart';
+import '../../core/constants/app_spacing.dart';
+import '../../core/theme/app_text_styles.dart';
+import '../../core/widgets/shimmer_card.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   const ProfileScreen({super.key});
+
+  @override
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  bool isLoading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    Future.delayed(const Duration(seconds: 1), () {
+      if (mounted) setState(() => isLoading = false);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text("Profile"), centerTitle: true),
       body: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(AppSpacing.md),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
-            const SizedBox(height: 20),
+            const SizedBox(height: AppSpacing.lg),
 
-            // Profile Image
-            const CircleAvatar(
-              radius: 50,
-              backgroundColor: Colors.blueAccent,
-              child: Icon(Icons.person, size: 50, color: Colors.white),
-            ),
+            // PROFILE HEADER (only shimmer here)
+            if (isLoading)
+              const ShimmerCard(height: 140)
+            else
+              Column(
+                children: const [
+                  CircleAvatar(
+                    radius: 50,
+                    backgroundColor: Colors.blueAccent,
+                    child: Icon(Icons.person, size: 50, color: Colors.white),
+                  ),
+                  SizedBox(height: AppSpacing.md),
+                  Text("Sharvari", style: AppTextStyles.heading),
+                  SizedBox(height: AppSpacing.xs),
+                  Text("TY BSc Computer Science", style: AppTextStyles.caption),
+                ],
+              ),
 
-            const SizedBox(height: 16),
-
-            // Name
-            const Text(
-              "Sharvari",
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
-            ),
-
-            const SizedBox(height: 6),
-
-            // Course
-            const Text(
-              "TY BSc Computer Science",
-              style: TextStyle(color: Colors.grey),
-            ),
-
-            const SizedBox(height: 20),
-
+            const SizedBox(height: AppSpacing.lg),
             const Divider(),
+            const SizedBox(height: AppSpacing.sm),
 
-            const SizedBox(height: 10),
-
-            // Details
-            ListTile(
-              leading: const Icon(Icons.email),
-              title: const Text("Email"),
-              subtitle: const Text("sharvari@college.edu.in"),
+            // DETAILS (no shimmer needed)
+            const ListTile(
+              leading: Icon(Icons.email),
+              title: Text("Email"),
+              subtitle: Text("sharvari@college.edu.in"),
             ),
-
-            ListTile(
-              leading: const Icon(Icons.school),
-              title: const Text("Department"),
-              subtitle: const Text("Computer Science"),
+            const ListTile(
+              leading: Icon(Icons.school),
+              title: Text("Department"),
+              subtitle: Text("Computer Science"),
             ),
 
             ElevatedButton(
@@ -66,12 +76,16 @@ class ProfileScreen extends StatelessWidget {
               },
               child: const Text("Open Schedule (Temp)"),
             ),
+
             const Spacer(),
 
-            // Logout Button
+            // LOGOUT (never shimmer)
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.redAccent,
+                ),
                 onPressed: () {
                   ScaffoldMessenger.of(context).showSnackBar(
                     const SnackBar(
@@ -79,9 +93,6 @@ class ProfileScreen extends StatelessWidget {
                     ),
                   );
                 },
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.redAccent,
-                ),
                 child: const Text("Logout"),
               ),
             ),
