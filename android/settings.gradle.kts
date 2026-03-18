@@ -17,10 +17,29 @@ pluginManagement {
     }
 }
 
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+
+        // Flutter engine local maven repo
+        maven {
+            url = uri(
+                "${System.getenv("FLUTTER_ROOT") ?:
+                java.util.Properties().apply {
+                    load(file("local.properties").inputStream())
+                }.getProperty("flutter.sdk")
+                }/bin/cache/artifacts/engine/android"
+            )
+        }
+    }
+}
+
 plugins {
     id("dev.flutter.flutter-plugin-loader") version "1.0.0"
-    id("com.android.application") version "8.11.1" apply false
-    id("org.jetbrains.kotlin.android") version "2.2.20" apply false
+    id("com.android.application") version "8.9.1" apply false
+    id("com.google.gms.google-services") version "4.4.2" apply false
+    id("org.jetbrains.kotlin.android") version "2.1.0" apply false
 }
 
 include(":app")
